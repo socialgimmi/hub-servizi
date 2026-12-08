@@ -26,7 +26,7 @@ export function AreaCard({ area, index, discover, toggleLabel }: { area: Area; i
         className="pointer-events-none absolute -bottom-4 -right-4 -z-10 h-36 w-auto origin-bottom-right opacity-80 transition-transform duration-700 ease-hub group-hover:scale-110 md:h-64 md:opacity-100"
       />
       <div className="flex items-start justify-between">
-        <span className="font-display text-5xl font-extralight leading-none text-sand-500 md:text-6xl">{area.number}</span>
+        <span className="font-display text-5xl font-extralight leading-none text-sand-600 md:text-6xl">{area.number}</span>
         <AreaIcon slug={area.slug} className="size-11 text-earth-600" />
       </div>
       <div className="mt-auto pt-16">

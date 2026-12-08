@@ -11,7 +11,7 @@ export function NotFoundView({ content }: { content: Content }) {
       <HeroArcs className="pointer-events-none absolute bottom-0 right-0 -z-10 h-[70svh] w-auto opacity-90 md:h-[90svh]" />
       <div className="container-hub">
         <Eyebrow className="mb-8">{t.label}</Eyebrow>
-        <p aria-hidden="true" className="font-display text-[clamp(6rem,4rem+12vw,14rem)] font-extralight leading-none text-sand-400">
+        <p aria-hidden="true" className="font-display text-[clamp(6rem,4rem+12vw,14rem)] font-extralight leading-none text-sand-600">
           404
         </p>
         <h1 id="nf-title" className="text-h2 mt-4 max-w-2xl text-earth-800">

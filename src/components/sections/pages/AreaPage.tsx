@@ -131,7 +131,7 @@ export function AreaPage({ content, slug, notice }: { content: Content; slug: Ar
           <ol className="mt-10 grid gap-px overflow-hidden rounded-md bg-earth-700/10 sm:grid-cols-2 lg:grid-cols-5">
             {steps.map((s, i) => (
               <li key={s.title} data-reveal style={{ ["--reveal-i" as string]: i }} className="bg-white p-6">
-                <span className="font-display text-3xl font-extralight text-sand-500">{i + 1}</span>
+                <span className="font-display text-3xl font-extralight text-sand-600">{i + 1}</span>
                 <p className="mt-3 font-display text-lg font-medium text-earth-800">{s.title}</p>
                 <p className="mt-1 text-sm text-earth-600">{s.text}</p>
               </li>

@@ -33,7 +33,7 @@ export default async function Contatti(props: PageProps) {
           <ol className="mt-6 space-y-5">
             {c.after.map((s, i) => (
               <li key={s.title} className="grid grid-cols-[2.5rem_1fr]">
-                <span className="font-display text-2xl font-extralight text-sand-500">{i + 1}</span>
+                <span className="font-display text-2xl font-extralight text-sand-600">{i + 1}</span>
                 <span>
                   <span className="block font-display text-lg font-medium text-earth-800">{s.title}</span>
                   <span className="block text-earth-600">{s.text}</span>

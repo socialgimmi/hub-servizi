@@ -7,7 +7,7 @@ import { Link } from "@/i18n/navigation";
 import { buttonClasses } from "@/components/ui/Button";
 import { motion as tokens, colors } from "@/design/tokens";
 import { ARC_TONES } from "@/components/brand/Arcs";
-import { fieldErrors, stepFields, AREA_VALUES, CITY_VALUES, PROFILES } from "@/lib/contact-schema";
+import { fieldErrors, stepFields, AREA_VALUES, CITY_VALUES, PROFILES } from "@/lib/contact-rules";
 import type { Area, AreaSlug, FormCopy, ProfileId } from "@/content/types";
 
 type Status = "idle" | "submitting" | "success" | "error";

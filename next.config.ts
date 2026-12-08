@@ -34,6 +34,8 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Always emit metadata in <head> (pages are static, so there is no streaming benefit).
+  htmlLimitedBots: /.*/,
   reactStrictMode: true,
   async headers() {
     return [

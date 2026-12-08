@@ -69,7 +69,7 @@ export function ProfileSelector({
                 selected ? "border-accent-200 bg-accent-200 text-earth-900 lg:bg-transparent lg:text-cream" : "border-cream/25 text-sand-300 hover:text-cream"
               }`}
             >
-              <span className="hidden font-display text-sm text-sand-400 lg:block">0{i + 1}</span>
+              <span className="hidden font-display text-sm text-sand-300 lg:block">0{i + 1}</span>
               <span className="font-display text-base font-medium lg:text-3xl lg:font-light">{p.label}</span>
               <span
                 aria-hidden="true"

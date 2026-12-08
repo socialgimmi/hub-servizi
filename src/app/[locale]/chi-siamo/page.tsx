@@ -41,7 +41,7 @@ export default async function ChiSiamo(props: PageProps) {
           <ul className="mt-14 grid gap-px overflow-hidden rounded-md bg-earth-700/10 sm:grid-cols-2 lg:grid-cols-4">
             {A.values.items.map((v, i) => (
               <li key={v.title} data-reveal style={{ ["--reveal-i" as string]: i }} className="bg-cream p-7 md:p-8">
-                <span className="font-display text-4xl font-extralight text-sand-500">0{i + 1}</span>
+                <span className="font-display text-4xl font-extralight text-sand-600">0{i + 1}</span>
                 <h3 className="mt-6 font-display text-2xl font-medium text-earth-800">{v.title}</h3>
                 <p className="mt-2 text-earth-600">{v.text}</p>
               </li>

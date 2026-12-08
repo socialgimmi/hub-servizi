@@ -117,7 +117,7 @@ export function Header({ ui, areas, locale }: { ui: Ui; areas: NavArea[]; locale
                           className="group flex items-start gap-4 rounded-sm p-4 transition-colors hover:bg-cream"
                           aria-current={isActive(`/${a.slug}`) ? "page" : undefined}
                         >
-                          <span className="font-display text-2xl font-light text-sand-500">{a.number}</span>
+                          <span className="font-display text-2xl font-light text-sand-600">{a.number}</span>
                           <span>
                             <span className="flex items-center gap-1 font-display text-lg font-medium text-earth-700 group-hover:text-accent-700">
                               {a.name}
@@ -151,9 +151,12 @@ export function Header({ ui, areas, locale }: { ui: Ui; areas: NavArea[]; locale
             locale={otherLocale}
             hrefLang={otherLocale}
             className="flex min-h-11 min-w-11 items-center justify-center rounded-sm text-xs font-bold tracking-[0.2em] text-earth-500 transition-colors hover:text-accent-700"
-            aria-label={`${ui.nav.language}: ${otherLocale === "en" ? "English" : "Italiano"}`}
           >
             {otherLocale.toUpperCase()}
+            <span className="sr-only" lang={otherLocale}>
+              {" "}
+              – {otherLocale === "en" ? "English" : "Italiano"}
+            </span>
           </Link>
           <span className="hidden md:block">
             <Link href="/contatti" className={buttonClasses("primary", "!min-h-11 whitespace-nowrap !px-5 text-sm")} data-magnetic="">

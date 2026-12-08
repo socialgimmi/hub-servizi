@@ -24,11 +24,6 @@ const lookup = (key: string) => {
   const g = colors[group as keyof typeof colors];
   return typeof g === "string" ? g : (g as Record<string, string>)[step];
 };
-const isDark = (hex: string) => {
-  const n = parseInt(hex.slice(1), 16);
-  return ((n >> 16) & 255) * 0.299 + ((n >> 8) & 255) * 0.587 + (n & 255) * 0.114 < 150;
-};
-
 const logos = [
   { file: "hub-servizi-logo.svg", label: "Logo principale (taupe)", bg: "bg-white", tone: "sand" as const },
   { file: "hub-servizi-logo-dark.svg", label: "Monocromatico scuro", bg: "bg-cream", tone: "earth" as const },
@@ -154,8 +149,10 @@ export default async function BrandPage({ params }: PageProps) {
             <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
               {Object.entries(colors[group]).map(([step, hex]) => (
                 <li key={step} className="overflow-hidden rounded-md bg-white shadow-soft">
-                  <div className={`flex h-24 items-end p-3 text-xs font-bold ${isDark(hex) ? "text-cream" : "text-earth-800"}`} style={{ background: hex }}>
-                    {group}-{step}
+                  <div className="flex h-24 items-end p-3" style={{ background: hex }}>
+                    <span className="rounded-sm bg-white/90 px-2 py-1 text-xs font-bold text-earth-900">
+                      {group}-{step}
+                    </span>
                   </div>
                   <div className="p-3 text-xs leading-relaxed text-earth-600">
                     <span className="block font-semibold text-earth-800">{hex}</span>
@@ -188,7 +185,7 @@ export default async function BrandPage({ params }: PageProps) {
               <span className="text-xs leading-relaxed" style={{ color: lookup(p.fg) }}>
                 <strong className="block">{p.ratio.toFixed(2)}:1</strong>
                 {p.fg} su {p.bg}
-                <span className="block opacity-90">{p.use}</span>
+                <span className="block">{p.use}</span>
               </span>
             </li>
           ))}
