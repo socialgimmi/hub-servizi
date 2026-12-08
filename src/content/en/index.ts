@@ -1,0 +1,386 @@
+import type { Area, AreaSlug, Content } from "../types";
+import { areasIt } from "../it/areas";
+
+/**
+ * English content. Translated: home, Experience, shared UI, contact form.
+ * Area pages other than Experience still use the Italian page copy (see `translatedPaths`).
+ */
+const areaCardsEn: Record<AreaSlug, Pick<Area, "subtitle" | "summary" | "audienceShort" | "highlights" | "cta">> = {
+  mobility: {
+    subtitle: "Mobility and automotive",
+    summary: "Rental and sale of premium and luxury cars, executive vehicles, yachting.",
+    audienceShort: "Professional athletes",
+    highlights: [
+      "Car rental, including luxury and supercars",
+      "Sale and purchase of new and used cars",
+      "Executive vehicles",
+      "Boats and yachts (complementary)",
+    ],
+    cta: "Discover Mobility",
+  },
+  "real-estate": {
+    subtitle: "Relocation and real estate",
+    summary: "Home search, rental and purchase assistance, relocation, furnishing.",
+    audienceShort: "Professional athletes",
+    highlights: [
+      "Property search and selection",
+      "Rental and purchase assistance",
+      "Moving and relocation",
+      "Furnishing and interior design",
+    ],
+    cta: "Discover Real Estate",
+  },
+  logistic: {
+    subtitle: "Logistics and travel",
+    summary: "Team logistics, matchday and away trips.",
+    audienceShort: "Sports clubs",
+    highlights: ["Shuttle service and car valet", "Courier organisation", "Away trips and training camps", "Private and charter flights"],
+    cta: "Discover Logistic",
+  },
+  experience: {
+    subtitle: "Sports experiences",
+    summary: "Travel packages built around premium sports experiences.",
+    audienceShort: "Individuals and companies",
+    highlights: ["Complete travel packages", "Exclusive stadium tours", "Hospitality, skyboxes and premium seats", "Meet & greet"],
+    cta: "Discover Experience",
+  },
+};
+
+const experienceEn: Area["page"] = {
+  metaTitle: "Experience — Premium sports travel packages in Italy",
+  metaDescription:
+    "Travel packages with premium sports experiences in Italy for individuals and companies: stadium tours and restricted areas, hospitality, skyboxes, meet & greet, academies and football history itineraries.",
+  title: "Sport from the inside. Experiences that are hard to arrange on your own.",
+  lead: "Travel packages built around the world of sport, for individuals and companies: stadiums, restricted areas, hospitality and itineraries, with one single contact from departure to return.",
+  audience:
+    "Individuals and companies, with particular attention to guests travelling from abroad. You can contact us directly or through your travel agency.",
+  need: "Sports lovers want more than a classic trip: they want exclusive experiences that would otherwise be out of reach or hard to organise independently.",
+  delivery:
+    "We build each package through our agreements with partners and offer it directly or through travel agencies.",
+  services: [
+    {
+      title: "The trip",
+      items: [
+        {
+          title: "Complete packages",
+          text: "Transport, accommodation, transfers, city and landmark visits, and sports experiences.",
+        },
+        { title: "Tailor-made packages for companies", text: "For companies hosting clients and colleagues." },
+        { title: "Football history itineraries", text: "Routes built around the places and stories of football." },
+      ],
+    },
+    {
+      title: "The experience",
+      items: [
+        { title: "Exclusive stadium tours", text: "Visits to areas normally closed to the public." },
+        { title: "Hospitality, skyboxes and premium seats", text: "To enjoy the match from the best seats." },
+        { title: "Meet & greet", text: "Opportunities to meet, when available." },
+        { title: "Training centres and academies", text: "Visits to sports centres, academies and training facilities." },
+      ],
+    },
+  ],
+  outcome: "You experience the world of sport from a perspective that would be hard to reach on your own.",
+  note: "Availability and contents of each experience are confirmed in the proposal.",
+  partners: ["Hotels", "Transport companies", "Travel agencies", "Sports clubs", "Restaurants and bars", "Tour guides"],
+  extra: {
+    title: "Are you a travel agency?",
+    text: "Our experiences are also available through agencies. Write to us to build packages for your clients.",
+    cta: { label: "Contact us as an agency", href: "/contatti?profilo=privato&area=experience" },
+  },
+  closing: {
+    title: "Tell us about the experience you have in mind.",
+    text: "For you, your family or your guests: we propose a package and coordinate it from start to finish.",
+    cta: { label: "Request an experience", href: "/contatti?profilo=privato&area=experience" },
+  },
+};
+
+const areasEn = Object.fromEntries(
+  (Object.keys(areasIt) as AreaSlug[]).map((slug) => [
+    slug,
+    {
+      ...areasIt[slug],
+      ...areaCardsEn[slug],
+      page: slug === "experience" ? experienceEn : areasIt[slug].page,
+    },
+  ]),
+) as Record<AreaSlug, Area>;
+
+export const en: Content = {
+  locale: "en",
+  areas: areasEn,
+  ui: {
+    skipToContent: "Skip to content",
+    nav: {
+      areas: "Services",
+      areasMenu: "Our four service areas",
+      process: "How we work",
+      about: "About us",
+      contact: "Contact",
+      cta: "Request a proposal",
+      openMenu: "Open menu",
+      closeMenu: "Close menu",
+      home: "Hub Servizi, back to home",
+      mainLabel: "Main navigation",
+      language: "Language",
+    },
+    footer: {
+      claim: "Coordinated services for the sports sector.",
+      explore: "Explore",
+      areas: "Services",
+      company: "Company",
+      contacts: "Contact",
+      legal: "Legal information",
+      privacy: "Privacy Policy",
+      cookie: "Cookie Policy",
+      notes: "Legal notes",
+      office: "Registered and operating office",
+      rights: "All rights reserved.",
+      status: "Company being incorporated",
+    },
+    common: {
+      discover: "Discover",
+      back: "Back",
+      readMore: "Learn more",
+      step: "Step",
+      of: "of",
+      notTranslated: "The English version of this page is coming soon. The content below is in Italian.",
+      draftLegal:
+        "Draft to be validated by legal counsel before publication. Company details marked [DA COMPLETARE] are not available yet.",
+      email: "Email",
+      phone: "Phone",
+      office: "Office",
+    },
+    notFound: {
+      label: "Error 404",
+      title: "This page is not on the schedule.",
+      text: "The link may be wrong or the page has moved. Start again from the home page or choose a service area.",
+      home: "Back to home",
+      areas: "Service areas",
+    },
+    area: {
+      forWhom: "Who it is for",
+      need: "The need",
+      delivery: "How we handle it",
+      services: "Services",
+      servicesTitle: "What we coordinate for you.",
+      outcome: "The outcome",
+      cycle: "How it works",
+      cycleTitle: "From request to completion, in five steps.",
+      partners: "The network",
+      partnersTitle: "Who we work with in this area",
+      partnersLink: "How we select partners",
+      otherAreas: "Other service areas",
+      request: "Request a proposal",
+    },
+  },
+  form: {
+    steps: { profile: "Profile", need: "Request", details: "Contact" },
+    profileQuestion: "Who are you?",
+    profileOptions: {
+      sportivo: { label: "Professional athlete", hint: "Car, home, relocation" },
+      societa: { label: "Sports club", hint: "Matchday, away trips, camps" },
+      privato: { label: "Individual or company", hint: "Travel and sports experiences" },
+    },
+    areasQuestion: "What do you need?",
+    areasHint: "You can choose more than one area.",
+    areaUnsure: "Not sure yet",
+    cityLabel: "Where",
+    cityOther: "Another city",
+    timingLabel: "When",
+    timingOptions: [
+      { value: "subito", label: "As soon as possible" },
+      { value: "mese", label: "Within a month" },
+      { value: "avanti", label: "Later on" },
+      { value: "da-definire", label: "To be defined" },
+    ],
+    messageLabel: "Tell us what you need",
+    messagePlaceholder: "What you need, when, any preferences.",
+    nameLabel: "Full name",
+    emailLabel: "Email",
+    phoneLabel: "Phone",
+    organizationLabel: "Club, team or company",
+    optional: "optional",
+    consent: "I have read the privacy notice and agree to the processing of my data to receive a reply.",
+    consentLink: "Read the privacy notice",
+    next: "Continue",
+    back: "Back",
+    submit: "Send request",
+    sending: "Sending…",
+    successTitle: "Request received.",
+    successText: "Thank you. Your contact person will get back to you to discuss your needs and prepare a proposal.",
+    successAgain: "Send another request",
+    errorGeneric: "We could not send your request. Please try again shortly or email us.",
+    errorRate: "Too many requests in a short time. Please try again in a few minutes.",
+    errors: {
+      profile: "Select your profile.",
+      areas: "Select at least one area or \"Not sure yet\".",
+      area: "Select an area of interest.",
+      message: "Please write a few words (at least 10 characters).",
+      name: "Enter your full name.",
+      email: "Enter a valid email address.",
+      phone: "This phone number does not look valid.",
+      consent: "We need your consent to process your data.",
+    },
+    shortTitle: "Quick request",
+    areaLabel: "Area of interest",
+    areaPlaceholder: "Select an area",
+    profileLabel: "Profile",
+    profilePlaceholder: "Select your profile",
+    required: "required",
+  },
+  home: {
+    metaTitle: "Hub Servizi — Coordinated services for the sports sector",
+    metaDescription:
+      "One single contact for cars, homes, team logistics and sports experiences in Italy. Hub Servizi takes your request, selects the partners and coordinates the service until it is completed.",
+    hero: {
+      eyebrow: "Hub Servizi · Mestre (Venice), Italy",
+      titleLight: "Coordinated services",
+      titleStrong: "for the sports sector.",
+      lead: "One single contact for cars, homes, logistics and experiences. We take your request, select the partners and coordinate everything until completion.",
+      primary: { label: "Request a proposal", href: "/contatti" },
+      secondary: { label: "Explore our services", href: "#aree" },
+      facts: [
+        { value: "4", label: "service areas" },
+        { value: "1", label: "single contact" },
+        { value: "5", label: "steps, from request to completion" },
+        { value: "4", label: "launch locations" },
+      ],
+    },
+    single: {
+      eyebrow: "One single contact",
+      title: "You tell us what you need. We coordinate the rest.",
+      lead: "We define the solution, entrust it to qualified partners and follow it through to completion. No suppliers, schedules or organisational details for you to manage.",
+      points: [
+        {
+          title: "No suppliers to manage",
+          text: "You only talk to us. Selecting, briefing and coordinating partners is our job.",
+        },
+        {
+          title: "Timing under control",
+          text: "We follow every stage of delivery and keep you updated, so you never have to chase anyone.",
+        },
+        {
+          title: "Confidentiality",
+          text: "A punctual and discreet service: your requests stay between you and your contact person.",
+        },
+      ],
+    },
+    areas: {
+      eyebrow: "Our four service areas",
+      title: "Four areas, one way of working.",
+      lead: "Each area has its own clients and partner network. The method is the same for all: one request, one contact, one service coordinated all the way.",
+      tapHint: "Tap a card to see the services",
+    },
+    profiles: {
+      eyebrow: "Who we work with",
+      title: "Choose your profile.",
+      lead: "Three kinds of client, three different needs. Here is what we can do for you.",
+      outcomeLabel: "The outcome",
+      items: [
+        {
+          id: "sportivo",
+          label: "Professional athletes",
+          areas: ["mobility", "real-estate"],
+          headline: "Car, home and relocation handled by one single contact.",
+          points: [
+            "A car that is always new, including luxury and supercars: the monthly fee is your only commitment.",
+            "Vehicle delivery and collection coordinated by us.",
+            "A home in your new city, to rent or buy, with moving and furnishing.",
+            "Boats and yachts for your holidays, as a complementary service.",
+          ],
+          outcome: "You arrive in town to a ready-to-live-in home, a car at your disposal and one person to call.",
+          cta: { label: "Talk to your contact person", href: "/contatti?profilo=sportivo" },
+        },
+        {
+          id: "societa",
+          label: "Sports clubs",
+          areas: ["logistic"],
+          headline: "Team logistics, matchday and away trips.",
+          points: [
+            "Shuttle service and car valet on match day.",
+            "Courier organisation and ad hoc logistics for the event.",
+            "Away trips and training camps: chauffeured cars, coaches, private and charter flights, water transfers.",
+            "Single coordination of all suppliers during the event.",
+          ],
+          outcome: "Matchday runs under one direction: we coordinate the flow of people and vehicles.",
+          cta: { label: "Plan your matchday", href: "/contatti?profilo=societa" },
+        },
+        {
+          id: "privato",
+          label: "Individuals and companies",
+          areas: ["experience"],
+          headline: "Travel packages with premium sports experiences.",
+          points: [
+            "Complete packages: transport, accommodation, transfers, visits and sports experiences.",
+            "Exclusive stadium tours, including areas normally closed to the public.",
+            "Hospitality, skyboxes, premium seats and meet & greet.",
+            "Tailor-made packages for companies hosting clients and colleagues.",
+          ],
+          outcome: "Experience sport from the inside, in ways that are hard to arrange on your own.",
+          cta: { label: "Request an experience", href: "/contatti?profilo=privato" },
+        },
+      ],
+    },
+    process: {
+      eyebrow: "The service cycle",
+      title: "Five steps. One single contact.",
+      lead: "Every request follows the same path, in every area. You always know where things stand.",
+      steps: [
+        { title: "Request", text: "You contact us and describe what you need.", detail: "A few lines are enough: we call you back for the details." },
+        { title: "Proposal", text: "We identify the partner and propose the solution.", detail: "We analyse the request and choose among our selected partners." },
+        { title: "Confirmation", text: "You approve the proposal; we brief the partner.", detail: "Nothing starts without your go-ahead." },
+        { title: "Delivery", text: "The partner delivers the service; we coordinate it.", detail: "We check quality and timing and keep you updated." },
+        { title: "Completion", text: "We check the result and collect your feedback.", detail: "Your feedback feeds into how we assess partners." },
+      ],
+      cta: { label: "How we work", href: "/come-lavoriamo" },
+    },
+    partners: {
+      eyebrow: "A network of selected partners",
+      title: "We don't deliver the services ourselves. We choose who does them well and coordinate their work.",
+      lead: "Each area has its own partner network. We select partners against clear criteria and assess them over time.",
+      items: [
+        { title: "Licensed operators", text: "Every partner holds the authorisations required for its activity." },
+        { title: "Premium standards", text: "Vehicles, facilities and staff suited to demanding clients." },
+        { title: "Shared rules", text: "Partners follow our service standards: response times and regular updates." },
+        { title: "Local presence", text: "Coverage of the locations where we operate." },
+        { title: "Continuity", text: "Several partners per category, to ensure continuity and availability." },
+        { title: "Regular assessment", text: "The network is assessed over time based on client feedback." },
+      ],
+      cta: { label: "How we select partners", href: "/come-lavoriamo#partner" },
+    },
+    presence: {
+      eyebrow: "Where we operate",
+      title: "Starting from four locations. Growing with our network.",
+      lead: "Headquartered in Mestre (Venice). We operate in Italy with a focus on Venice, Milan, Rome and Brianza, and are progressively extending to other cities.",
+      hq: "Headquarters",
+      expansion: "Progressive expansion to other cities",
+      cities: [
+        { name: "Venice", note: "Headquarters in Mestre" },
+        { name: "Milan", note: "Launch location" },
+        { name: "Brianza", note: "Launch location" },
+        { name: "Rome", note: "Launch location" },
+      ],
+      mapLabel: "Stylised map of Italy showing the launch locations: Venice (headquarters in Mestre), Milan, Brianza and Rome.",
+    },
+    final: {
+      eyebrow: "Request a proposal",
+      title: "Tell us what you need.",
+      lead: "Your contact person replies. You receive a proposal and decide whether to go ahead.",
+    },
+  },
+  contact: {
+    metaTitle: "Contact — Request a proposal",
+    metaDescription:
+      "Request a proposal from Hub Servizi: cars, homes, team logistics and sports experiences in Italy. One single contact from request to completion.",
+    eyebrow: "Contact",
+    title: "Request a proposal.",
+    lead: "Three short steps to tell us what you need. Your contact person will reply.",
+    afterTitle: "What happens next",
+    after: [
+      { title: "We analyse", text: "We read your request and, if needed, contact you for details." },
+      { title: "We propose", text: "We identify the partner and send you the solution." },
+      { title: "You decide", text: "We only proceed after your confirmation." },
+    ],
+    directTitle: "Prefer to write to us directly?",
+  },
+};

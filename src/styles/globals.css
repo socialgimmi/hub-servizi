@@ -1,0 +1,253 @@
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./theme.css";
+
+@custom-variant dark-surface (&:where(.surface-dark, .surface-dark *):not(:where(.surface-light, .surface-light *)));
+
+/* ───────────── Base ───────────── */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 6rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    background: var(--hub-cream);
+    color: var(--hub-earth-700);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--hub-sand-300);
+    color: var(--hub-earth-900);
+  }
+  :focus-visible {
+    outline: 2px solid var(--hub-accent-700);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  .surface-dark :focus-visible {
+    outline-color: var(--hub-accent-200);
+  }
+  .surface-dark .surface-light :focus-visible {
+    outline-color: var(--hub-accent-700);
+  }
+}
+
+/* ───────────── Type scale (fluid) ───────────── */
+@utility text-display {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 1.4rem + 5.6vw, 6.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  font-weight: 300;
+}
+@utility text-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.3rem, 1.5rem + 3.6vw, 4.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  font-weight: 300;
+}
+@utility text-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 1.3rem + 2.4vw, 3.4rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  font-weight: 300;
+}
+@utility text-h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  font-weight: 500;
+}
+@utility text-lead {
+  font-size: clamp(1.05rem, 0.98rem + 0.35vw, 1.3rem);
+  line-height: 1.6;
+}
+/* Spaced small caps label, as in the company profile ("COMPANY PROFILE") */
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+@utility container-hub {
+  width: 100%;
+  max-width: var(--hub-max-width);
+  margin-inline: auto;
+  padding-inline: var(--hub-gutter);
+}
+
+/* ───────────── Reveal on scroll ─────────────
+   Content is visible by default. Only when JS is running (html.js) and motion is allowed
+   do elements start hidden and animate in when they enter the viewport. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+    transition:
+      opacity var(--hub-duration-slow) var(--hub-ease),
+      transform var(--hub-duration-slow) var(--hub-ease);
+    transition-delay: calc(var(--reveal-i, 0) * var(--hub-stagger));
+  }
+  .js [data-reveal="fade"] {
+    transform: none;
+  }
+  .js [data-reveal="scale"] {
+    transform: scale(0.96);
+  }
+  .js [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ───────────── Hero arcs ───────────── */
+@keyframes arc-draw {
+  from {
+    stroke-dashoffset: var(--arc-len);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes arc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .arc-draw {
+    stroke-dasharray: var(--arc-len);
+    animation: arc-draw 1.6s var(--hub-ease) both;
+    animation-delay: var(--arc-delay, 0s);
+  }
+  .arc-spin {
+    animation: arc-spin 90s linear infinite;
+    transform-box: view-box;
+  }
+  .hero-in {
+    animation: hero-in 0.9s var(--hub-ease) both;
+    animation-delay: var(--d, 0s);
+  }
+  .pulse-ring {
+    animation: pulse-ring 2.4s var(--hub-ease) infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+}
+
+/* Underline that grows on hover (links in text and footer) */
+@utility link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size var(--hub-duration-base) var(--hub-ease);
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+/* Custom cursor ring (desktop with fine pointer only; injected by <CursorFx/>) */
+.cursor-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border-radius: 9999px;
+  border: 1px solid var(--hub-sand-500);
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0;
+  transition:
+    opacity var(--hub-duration-base) var(--hub-ease),
+    width var(--hub-duration-base) var(--hub-ease),
+    height var(--hub-duration-base) var(--hub-ease),
+    margin var(--hub-duration-base) var(--hub-ease),
+    background-color var(--hub-duration-base) var(--hub-ease);
+  display: grid;
+  place-items: center;
+  mix-blend-mode: multiply;
+}
+.cursor-ring.is-visible {
+  opacity: 1;
+}
+.cursor-ring.is-active {
+  width: 84px;
+  height: 84px;
+  margin: -42px 0 0 -42px;
+  background: color-mix(in srgb, var(--hub-sand-300) 55%, transparent);
+  border-color: transparent;
+}
+.cursor-ring span {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--hub-earth-800);
+  opacity: 0;
+  transition: opacity var(--hub-duration-fast) var(--hub-ease);
+}
+.cursor-ring.is-active span {
+  opacity: 1;
+}
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cursor-ring {
+    display: none;
+  }
+}
+
+/* Hide scrollbar in horizontal scrollers but keep them scrollable */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
