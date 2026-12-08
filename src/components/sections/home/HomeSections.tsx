@@ -155,7 +155,6 @@ export function Presence({ data }: { data: Content["home"]["presence"] }) {
           </ul>
         </div>
         <div className="relative lg:col-span-6 lg:col-start-7">
-          <Arcs className="pointer-events-none absolute -bottom-10 -right-10 h-72 w-auto opacity-70" />
           <ItalyMap cities={cities} label={data.mapLabel} className="relative mx-auto w-full max-w-md" />
         </div>
       </div>

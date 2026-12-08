@@ -155,9 +155,11 @@ export function Header({ ui, areas, locale }: { ui: Ui; areas: NavArea[]; locale
           >
             {otherLocale.toUpperCase()}
           </Link>
-          <Link href="/contatti" className={buttonClasses("primary", "hidden !min-h-11 !px-5 text-sm md:inline-flex")} data-magnetic="">
-            {ui.nav.cta}
-          </Link>
+          <span className="hidden md:block">
+            <Link href="/contatti" className={buttonClasses("primary", "!min-h-11 whitespace-nowrap !px-5 text-sm")} data-magnetic="">
+              {ui.nav.cta}
+            </Link>
+          </span>
           <button
             ref={menuBtn}
             type="button"

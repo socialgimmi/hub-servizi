@@ -23,7 +23,7 @@ export function AreaCard({ area, index, discover, toggleLabel }: { area: Area; i
       className="group relative isolate flex min-h-[25rem] flex-col overflow-hidden rounded-md bg-white p-7 shadow-soft transition-shadow duration-500 ease-hub hover:shadow-lift md:min-h-[30rem] md:p-9"
     >
       <Arcs
-        className="pointer-events-none absolute -bottom-4 -right-4 -z-10 h-56 w-auto origin-bottom-right transition-transform duration-700 ease-hub group-hover:scale-110 md:h-64"
+        className="pointer-events-none absolute -bottom-4 -right-4 -z-10 h-36 w-auto origin-bottom-right opacity-80 transition-transform duration-700 ease-hub group-hover:scale-110 md:h-64 md:opacity-100"
       />
       <div className="flex items-start justify-between">
         <span className="font-display text-5xl font-extralight leading-none text-sand-500 md:text-6xl">{area.number}</span>

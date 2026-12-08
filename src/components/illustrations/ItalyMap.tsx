@@ -37,7 +37,7 @@ function inside(lon: number, lat: number, poly: [number, number][]) {
   return c;
 }
 
-const STEP = 7.2;
+const STEP = 6.4;
 const dots: [number, number][] = [];
 for (let y = 0; y <= 440; y += STEP) {
   for (let x = 0; x <= 380; x += STEP) {
@@ -58,9 +58,9 @@ export interface MapCity {
 export function ItalyMap({ cities, label, className = "" }: { cities: MapCity[]; label: string; className?: string }) {
   return (
     <svg viewBox="0 0 380 440" role="img" aria-label={label} className={className}>
-      <g fill={colors.sand[300]}>
+      <g fill={colors.sand[400]}>
         {dots.map(([x, y]) => (
-          <circle key={`${x}-${y}`} cx={x.toFixed(1)} cy={y.toFixed(1)} r="1.7" />
+          <circle key={`${x}-${y}`} cx={x.toFixed(1)} cy={y.toFixed(1)} r="1.6" />
         ))}
       </g>
       {cities.map((c) => {
