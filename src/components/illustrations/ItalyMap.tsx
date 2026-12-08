@@ -47,6 +47,8 @@ for (let y = 0; y <= 440; y += STEP) {
   }
 }
 
+const DOTS_PATH = dots.map(([x, y]) => `M${x.toFixed(1)} ${y.toFixed(1)}h0`).join("");
+
 export interface MapCity {
   name: string;
   lon: number;
@@ -58,11 +60,8 @@ export interface MapCity {
 export function ItalyMap({ cities, label, className = "" }: { cities: MapCity[]; label: string; className?: string }) {
   return (
     <svg viewBox="0 0 380 440" role="img" aria-label={label} className={className}>
-      <g fill={colors.sand[400]}>
-        {dots.map(([x, y]) => (
-          <circle key={`${x}-${y}`} cx={x.toFixed(1)} cy={y.toFixed(1)} r="1.6" />
-        ))}
-      </g>
+      {/* All dots in one path: round caps on zero-length segments (one DOM node instead of ~1,000). */}
+      <path d={DOTS_PATH} stroke={colors.sand[400]} strokeWidth="3.2" strokeLinecap="round" fill="none" />
       {cities.map((c) => {
         const [x, y] = project(c.lon, c.lat);
         const side = c.labelSide ?? "right";
